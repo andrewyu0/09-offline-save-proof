@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evening at Alder Lake · Field Notes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./reader.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="masthead">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="9" r="5" fill="#d97740"/>
+          <g stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M18 16Q12 10 5 10v16q7 0 13 5 6-5 13-5V10q-7 0-13 6v15"/>
+            <path d="M1.5 14v15q7.5 0 13 3M34.5 14v15q-7.5 0-13 3"/>
+          </g>
+        </svg>
+        Field Notes
+      </div>
+      <span id="connection"></span>
+      <button type="button" id="save" disabled aria-live="polite">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path class="download" d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+          <path class="check" d="m4 12 5 5L20 6"/>
+        </svg>
+        <span>Save offline</span>
+      </button>
+    </div>
+    <p id="status" role="status"></p>
+  </header>
+
+  <main>
+    <article>
+      <h1>Evening at Alder Lake</h1>
+      <div class="details">
+        <div class="byline">
+          <time datetime="2025-09-18">September 18, 2025</time>
+          <span aria-hidden="true">·</span>
+          <span>1 min read</span>
+        </div>
+        <label class="type-size">
+          <span aria-hidden="true">A</span>
+          <input type="range" id="size" min="16" max="28" value="20" aria-label="Text size" aria-controls="story">
+          <span aria-hidden="true">A</span>
+        </label>
+      </div>
+      <img src="./alder-lake.jpg" width="1942" height="809"
+           alt="A red canoe crossing the sunset reflection beneath a snow-streaked mountain on Alder Lake.">
+      <div id="story">
+        <p>Halfway across Alder Lake, I laid the paddle across my knees and listened. Water
+          dripped from the blade. Somewhere back among the pines, a jay was doing a
+          remarkably good impression of a rusty gate.</p>
+        <p>I’d come out to watch the light climb the mountain. First the trees along the
+          water went dark, then the folds in the foothills disappeared. For a few minutes
+          the snow at the summit was the exact orange of the scratches inside my canoe.</p>
+        <p>By then I’d drifted close enough to the little island to see the roots of a
+          pine gripping a split in the granite. Underneath them, in a pocket of still
+          water, the whole mountain stood upside down.</p>
+        <p>I dipped the paddle once, just to see what would happen. The peak broke into
+          a dozen bright pieces. By the time they’d knitted themselves back together,
+          the last of the sun was gone.</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
