@@ -2,9 +2,7 @@
 
 A one-page vanilla JavaScript reader for a fictional field note. Save the story and its illustration, open the same URL offline, and use the slider to resize the text. All content is synthetic. The demo has no backend, keys, or build step.
 
-**Live demo** · _Add the verified GitHub Pages URL here after publishing._
-
-[Page](public/index.html) · [Reader](public/reader.js) · [Service worker](public/sw.js) · [Tests](test/worker.test.js)
+[**Live demo**](https://andrewyu.co/09-offline-save-proof/) · [Page](public/index.html) · [Reader](public/reader.js) · [Service worker](public/sw.js) · [Tests](test/worker.test.js)
 
 ## Run locally
 
@@ -39,15 +37,15 @@ The worker serves those files from its own cache first. Both the directory URL a
 
 **Limitation** · The browser can evict saved data under storage pressure. A successful check only describes the cache at that moment.
 
-## Local verification
+## Verification
 
-`node --test` checks the files on disk and runs the worker against simulated Cache Storage. The browser checks ran separately in headless Chrome 159.0.8154.113 on macOS, using two fresh profiles and a local `/offline-save-proof/` path.
+`node --test` checks the files on disk and runs the worker against simulated Cache Storage. Separate checks ran locally and on GitHub Pages in headless Chrome 159.0.8154.113 on macOS, with a fresh profile for each case.
 
-- **Offline reopen passed.** With the server stopped, HTTP cache disabled, and a new tab set to offline before navigation, Chrome served all four files from Cache Storage. The image rendered and the right arrow moved the slider from 20 to 21 px, changing the computed text size.
-- **Missing image passed.** The server returned 404 for the JPEG during save after it had already displayed. The cache stayed empty. The button went from **Saving…** to **Try again**. A DOM observer saw no **Saved** state during the attempt or on reopen.
+- **Offline reopen passed.** After saving, we closed the tab and opened the same URL in a new offline tab with the HTTP cache disabled. Chrome served all four files from Cache Storage. The image rendered and the right arrow changed the text size from 20 to 21 px. We stopped the server for the local check. On the live demo, an uncached control request failed as expected.
+- **Missing image passed.** The local server returned 404 for the JPEG during save, after the image had already displayed. On the live demo, Chrome simulated that 404 only for the service worker’s image request. Both times the cache stayed empty and the button went from **Saving…** to **Try again**. A DOM observer saw no **Saved** state during the attempt or on reopen.
 
-This tested a new tab in the same browser session. Other browsers, physical mobile devices, and the live Pages URL remain unverified.
+These checks covered new tabs in the same browser session. They did not cover browser restarts, other browsers, or physical mobile devices.
 
 ## GitHub Pages
 
-Select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The [workflow](.github/workflows/pages.yml) runs `node --test` on pushes to `main` or manual dispatch, then deploys only `public/` if the tests pass. After publishing, repeat the offline check at the Pages URL and add it above.
+The [workflow](.github/workflows/pages.yml) runs `node --test` on pushes to `main` or manual dispatch, then deploys only `public/` if the tests pass. To deploy a fork, select **Settings → Pages → Build and deployment → Source → GitHub Actions**.
